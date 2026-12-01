@@ -472,7 +472,7 @@ def test_pytest_configuration_and_flags():
     assert "--strict-markers" in addopts
     assert "--basetemp" not in addopts, "Relative --basetemp in addopts is forbidden (T-20261114-932985855)"
     assert pytest_opts.get("xfail_strict") is True
-    assert pytest_opts.get("asyncio_default_fixture_loop_scope") == "function"
+    assert "asyncio_default_fixture_loop_scope" not in pytest_opts
     norecursedirs = pytest_opts.get("norecursedirs", [])
     for expected in (".*", "build", "dist", "node_modules", "venv", ".pytest_temp"):
         assert expected in norecursedirs, f"Missing norecursedirs entry: {expected}"
